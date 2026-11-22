@@ -1,2 +1,5 @@
 # Python 构建产物
 server/build/
+
+# TypeScript 增量构建信息（每次 tsc 都变，入仓等于制造永久脏树）
+*.tsbuildinfo
