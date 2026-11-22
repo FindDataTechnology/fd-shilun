@@ -14,6 +14,7 @@ from .gov import router as gov_router
 from .proofread.api import router as proofread_router
 from .search import router as search_router
 from .writing import router as writing_router
+from .verify.api import router as verify_router
 
 app = FastAPI(title="fd-shilun-api", version=__version__)
 
@@ -29,6 +30,7 @@ app.include_router(gov_router)
 app.include_router(writing_router)
 app.include_router(gongwen_router)
 app.include_router(proofread_router)
+app.include_router(verify_router)
 
 
 @app.get("/healthz")
