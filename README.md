@@ -1,38 +1,42 @@
 # fd-shilun
 
-实论（shilun）独立产品线门面单仓：web 三入口（`/` 官网 landing、`/workbench` 工作台、`/admin` 管理后台）+ FastAPI 服务端（个人层：立场卡/张力簿/思想年轮的自有存储）。
+> **Part of the [Lex line (寻数·识律)](https://www.finddatatech.cloud/products/lex)** — Law made understandable — for practitioners and the public alike.
+>
+> [English](README.md) · [简体中文](README.zh-CN.md)
 
-依据 `openspec/changes/shilun-serious-writing`（task 6.1，骨架）。技术栈照 fd 舰队配方：React 19 + Vite + TS + Tailwind v4 + i18next 双语；服务端 Python FastAPI；部署 cheap fd-prod + TCR + ArgoCD。
+Shilun (实论) is a standalone product-line facade repo: three web entrances (the `/` landing page, the `/workbench` workbench, and the `/admin` admin console) plus a FastAPI server (the personal layer: user-owned storage for stance cards, the tension ledger, and thought rings).
 
-参照系检索本体在独立仓 `fd-zhesi-reference`（MCP 服务），本仓不承载参照系实现——照 fd-lex 与 fd-legal-search-mcp 的分仓先例。
+Built from `openspec/changes/shilun-serious-writing` (task 6.1, skeleton). The stack follows the fd fleet recipe: React 19 + Vite + TS + Tailwind v4 + i18next bilingual; Python FastAPI server; deployed on cheap `fd-prod` + TCR + ArgoCD.
 
-## 骨架期口径
+The reference-frame retrieval engine lives in the separate repo `fd-zhesi-reference` (an MCP service); this repo does not host that implementation — following the fd-lex / fd-legal-search-mcp split precedent.
 
-- web 三入口均为真实可渲染占位页（task 6.2 落三闭环界面）
-- server 提供 `/healthz`、`/api/version`；个人层 API 挂载点 task 3.x
-- 隐私立场：个人层是用户信念记录，只落本仓自有存储，不进共享底座（spec「个人层私有归属」）
+## Skeleton-stage scope
 
-## 本地开发
+- All three web entrances are real, renderable placeholder pages (task 6.2 lands the three closed-loop UIs).
+- The server exposes `/healthz` and `/api/version`; personal-layer API mounts land with task 3.x.
+- Privacy stance: the personal layer records a user's beliefs and lives only in this repo's own storage, never in the shared substrate (spec: "personal layer is privately owned").
 
-web：`cd web && npm install && npm run dev`
-server：`cd server && pip install -e ".[dev]" && pytest && uvicorn fd__api.main:app --port 8010`
+## Local development
 
-## 目录
+web: `cd web && npm install && npm run dev`
+server: `cd server && pip install -e ".[dev]" && pytest && uvicorn fd__api.main:app --port 8010`
+
+## Layout
 
 ```
-web/      三入口前端（/ 官网、/workbench 工作台、/admin 后台），React 19 + Vite + TS
-server/   FastAPI 个人层服务：立场卡 / 张力簿 / 思想年轮的自有存储
-openspec/ 本仓的规格根（能力与变更就地治理）
+web/      three-entrance front end (/ landing, /workbench, /admin), React 19 + Vite + TS
+server/   FastAPI personal-layer service: own storage for stance cards / tension ledger / thought rings
+openspec/ this repo's spec root (capabilities and changes governed in place)
 ```
 
-## 与兄弟仓的关系
+## Relationship to sibling repos
 
-参照系检索（本体的 MCP 服务）在 `fd-zhesi-reference`，本仓不承载它。
-这条分仓先例照 `fd-lex` 与 `fd-legal-search-mcp`：门面与检索本体各自成仓、
-各自发布，门面通过 HTTP 契约访问检索面，不 import 对方代码。
+Reference-frame retrieval (the ontology MCP service) lives in `fd-zhesi-reference`; this repo does not host it.
+This split follows `fd-lex` and `fd-legal-search-mcp`: the facade and the retrieval engine are separate repos,
+released independently, and the facade reaches the retrieval surface over an HTTP contract — it never imports the other's code.
 
-## 当前状态
+## Current status
 
-骨架期：三个入口都是真实可渲染的占位页，`/healthz` 与 `/api/version` 已通，
-个人层的 API 挂载点（立场卡/张力簿/思想年轮）随 task 3.x 落。上线后跑在
-cheap 的 `fd-prod`，镜像走 TCR，部署清单在 `fd-infra-deploy`（本仓不放清单）。
+Skeleton stage: all three entrances are real, renderable placeholder pages; `/healthz` and `/api/version` are live.
+Personal-layer API mounts (stance cards / tension ledger / thought rings) land with task 3.x. In production it runs on
+cheap `fd-prod`, images ship through TCR, and the deploy manifest lives in `fd-infra-deploy` (not in this repo).
